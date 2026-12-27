@@ -16,34 +16,31 @@ export default {
         '2xl': '1536px',
       },
       fontFamily: {
-        'sans': ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
-        'display': ['Space Grotesk', 'Outfit', 'sans-serif'],
-        'heading': ['Space Grotesk', 'sans-serif'],
-        'mono': ['JetBrains Mono', 'monospace']
+        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['Barlow Condensed', 'Inter', 'sans-serif'],
+        heading: ['Barlow Condensed', 'Inter', 'sans-serif'],
       },
       colors: {
-        onyx: {
-          950: '#04070A',
-          900: '#0A0F18',
-          800: '#121A27',
-          700: '#1E293B',
+        obsidian: {
+          DEFAULT: '#080808',
+          soft: '#151515',
+          card: '#1C1C1C',
+          border: '#2B2B2B',
         },
-        emerald: {
-           glow: '#34D399',
-           accent: '#10B981',
-           deep: '#059669',
+        cream: {
+          DEFAULT: '#F5F2E8',
+          muted: '#A8A298',
+          dim: '#7D7870',
         },
-        solar: {
-          amber: '#F59E0B',
-          gold: '#FBBF24',
+        ember: {
+          DEFAULT: '#FF4D19',
+          hover: '#FF6336',
         },
-      },
-      boxShadow: {
-        'emerald-glow': '0 0 35px -5px rgba(16, 185, 129, 0.3)',
-        'amber-glow': '0 0 35px -5px rgba(245, 158, 11, 0.3)',
-        'onyx-hover': '0 20px 40px -15px rgba(16, 185, 129, 0.25), 0 0 30px rgba(245, 158, 11, 0.15)',
+        gold: {
+          highlight: '#FFF1A8',
+        },
       },
     },
   },
   plugins: [],
-}
+};
