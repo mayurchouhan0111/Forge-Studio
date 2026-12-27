@@ -1,90 +1,75 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { ThemeProvider } from './context/ThemeContext';
+import { useEffect, useState } from 'react';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
-import HomePage from './pages/HomePage';
 import BookingModal from './components/BookingModal';
-import './index.css';
+import HomePage from './pages/HomePage';
+import WorkPage from './pages/WorkPage';
+import CaseStudyPage from './pages/CaseStudyPage';
+import ServiceDetailPage from './pages/ServiceDetailPage';
+import WhiteLabelPage from './pages/WhiteLabelPage';
+import AboutPage from './pages/AboutPage';
+import ContactPage from './pages/ContactPage';
+import { PrivacyPage, TermsPage } from './pages/LegalPages';
+import NotFoundPage from './pages/NotFoundPage';
+import { ROUTES } from './config/site';
 
-function MainLayout() {
-  const [isBookingOpen, setIsBookingOpen] = useState<boolean>(false);
-  const [bookingInitialType, setBookingInitialType] = useState<string>('Discovery Call');
+function ScrollManager() {
+  const { pathname, hash } = useLocation();
 
-  const handleOpenBooking = (type: string = 'Discovery Call') => {
+  useEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [pathname, hash]);
+
+  return null;
+}
+
+function App() {
+  const [isBookingOpen, setIsBookingOpen] = useState(false);
+  const [bookingInitialType, setBookingInitialType] = useState('general');
+
+  const handleOpenBooking = (type = 'general') => {
     setBookingInitialType(type);
     setIsBookingOpen(true);
   };
 
-  const handleCloseBooking = () => {
-    setIsBookingOpen(false);
-  };
-
   return (
-    <div className="App bg-slate-50 dark:bg-[#04070A] text-slate-900 dark:text-slate-100 min-h-screen relative font-sans transition-colors duration-300">
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8 }}
-      >
-        {/* Navigation Header */}
+    <BrowserRouter>
+      <div className="min-h-screen flex flex-col bg-[#080808] text-[#F5F2E8]">
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
+        <ScrollManager />
         <Header onOpenBooking={handleOpenBooking} />
-
-        {/* Main Agency Home Page */}
-        <HomePage onOpenBooking={handleOpenBooking} />
-
-        {/* Agency Footer */}
+        <main id="main-content" className="flex-1">
+          <Routes>
+            <Route path={ROUTES.home} element={<HomePage onOpenBooking={handleOpenBooking} />} />
+            <Route path={ROUTES.work} element={<WorkPage />} />
+            <Route path="/work/:slug" element={<CaseStudyPage />} />
+            <Route path="/services/:slug" element={<ServiceDetailPage />} />
+            <Route path={ROUTES.whiteLabel} element={<WhiteLabelPage />} />
+            <Route path={ROUTES.about} element={<AboutPage />} />
+            <Route path={ROUTES.contact} element={<ContactPage />} />
+            <Route path={ROUTES.privacy} element={<PrivacyPage />} />
+            <Route path={ROUTES.terms} element={<TermsPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </main>
         <Footer />
-
-        {/* Interactive Booking & Proposal Modal */}
         <BookingModal
           isOpen={isBookingOpen}
-          onClose={handleCloseBooking}
+          onClose={() => setIsBookingOpen(false)}
           initialType={bookingInitialType}
         />
-
-        {/* Midnight Emerald & Solar Amber Ambient Glow Trail */}
-        <div className="fixed inset-0 pointer-events-none overflow-hidden z-0 opacity-70 dark:opacity-90">
-          <motion.div
-            className="absolute w-[550px] h-[550px] rounded-full bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-transparent blur-[140px]"
-            animate={{
-              x: [0, 90, 0],
-              y: [0, -70, 0],
-              scale: [1, 1.2, 1],
-            }}
-            transition={{
-              duration: 18,
-              repeat: Infinity,
-              ease: 'easeInOut',
-            }}
-            style={{ top: '15%', right: '5%' }}
-          />
-          <motion.div
-            className="absolute w-[500px] h-[500px] rounded-full bg-gradient-to-r from-amber-500/10 via-amber-600/5 to-transparent blur-[140px]"
-            animate={{
-              x: [0, -70, 0],
-              y: [0, 90, 0],
-              scale: [1, 0.9, 1],
-            }}
-            transition={{
-              duration: 22,
-              repeat: Infinity,
-              ease: 'easeInOut',
-              delay: 3,
-            }}
-            style={{ bottom: '25%', left: '5%' }}
-          />
-        </div>
-      </motion.div>
-    </div>
-  );
-}
-
-function App() {
-  return (
-    <ThemeProvider>
-      <MainLayout />
-    </ThemeProvider>
+      </div>
+    </BrowserRouter>
   );
 }
 
